@@ -38,9 +38,6 @@ Flutter app (iOS/Android)      Next.js website + /partner + /admin
 /backend         FastAPI app, Alembic migrations, workers
 /web             Next.js (tourist site, /partner, /admin)
 /mobile          Flutter app
-/clients
-   /ts           generated TypeScript API client
-   /dart         generated Dart API client
 /docs            API and product documentation
 ```
 
@@ -104,8 +101,8 @@ Offline: booking details, supplier contacts, meeting points and downloaded map r
 
 FastAPI's OpenAPI schema is the single source of truth.
 
-- TypeScript client for Next.js: orval or openapi-typescript, output to `clients/ts`.
-- Dart client for Flutter: openapi-generator (dart-dio), output to `clients/dart`.
+- TypeScript client for Next.js: orval or openapi-typescript.
+- Dart client for Flutter: openapi-generator (dart-dio).
 - CI regenerates both on API changes, so type mismatches fail the build.
 - Translations: master strings in one place, exported to next-intl JSON and Flutter ARB.
 
