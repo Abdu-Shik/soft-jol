@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.core.db import Base
 
 if TYPE_CHECKING:
+    from app.modules.listings.models import Listing
     from app.modules.users.models import User
 
 
@@ -44,3 +45,8 @@ class Supplier(Base):
     )
 
     user: Mapped["User"] = relationship(back_populates="supplier")
+    listings: Mapped[list["Listing"]] = relationship(
+        back_populates="supplier",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
