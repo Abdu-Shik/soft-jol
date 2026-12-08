@@ -3,5 +3,7 @@
 from app.modules.suppliers.models import Supplier
 from app.modules.users.models import User
 from app.modules.messaging.models import Message
+from app.modules.reviews.models import BookingReview
+from app.modules.payouts.models import Payout
 
-__all__ = ["Message","Supplier", "User"]
+__all__ = ["BookingReview", "Message", "Payout", "Supplier", "User"]
