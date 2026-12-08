@@ -6,5 +6,6 @@ from app.modules.messaging.models import Message
 from app.modules.reviews.models import BookingReview
 from app.modules.payouts.models import Payout
 from app.modules.charges.models import Charge
+from app.modules.bookings.models import Booking
 
-__all__ = ["BookingReview", "Charge", "Message", "Payout", "Supplier", "User"]
+__all__ = ["Booking", "BookingReview", "Charge", "Message", "Payout", "Supplier", "User"]

@@ -1,7 +1,7 @@
 import enum
 import uuid
 
-from sqlalchemy import CheckConstraint, Enum, String, Uuid, UniqueConstraint
+from sqlalchemy import CheckConstraint, Enum, ForeignKey, String, Uuid, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -22,8 +22,9 @@ class Charge(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
-    # Booking records are not modeled in this backend yet, so booking_id cannot be an FK.
-    booking_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), index=True)
+    booking_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("bookings.id"), index=True
+    )
     provider: Mapped[str] = mapped_column(String(100), nullable=False)
     provider_reference: Mapped[str] = mapped_column(String(255), nullable=False)
     amount: Mapped[int] = mapped_column(nullable=False)

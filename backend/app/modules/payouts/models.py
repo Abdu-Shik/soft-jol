@@ -25,8 +25,9 @@ class Payout(Base):
     supplier_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("suppliers.id"), index=True
     )
-    # Booking records are not modeled in this backend yet, so booking_id cannot be an FK.
-    booking_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), unique=True)
+    booking_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("bookings.id"), unique=True
+    )
     amount: Mapped[int] = mapped_column(nullable=False)
     currency: Mapped[str] = mapped_column(String(3), nullable=False)
     status: Mapped[PayoutStatus] = mapped_column(
